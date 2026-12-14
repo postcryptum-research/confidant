@@ -53,15 +53,32 @@ CLI=../../target/release/examples/cli npm run e2e
 ```
 
 Env: `XRPL_WS` (default `wss://s.altnet.rippletest.net:51233`), `DEPOSIT_XRP` (default 25), `CLI`.
-Needs network access to the testnet and its faucet; about 3½ minutes per run (three faucet calls,
+Needs network access to the testnet and its faucet; about 2–4 minutes per run (three faucet calls,
 two single-signed setup transactions, one deposit, three multisigned anchors, one multisigned
 payout).
 
-Reference run (2026-10-05, v2): pool `rQHXk7c3XzGycM2qx651xGnbUnfocoUMxB`; `SignerListSet`
-`058FF483…`, `asfDisableMaster` `23FBA67C…`, deposit `69B70691…`, anchors `EB2593F4…` (260 B),
-`D3D99CD2…` (196 B), `645CE5B7…` (230 B), payout `FA8BE0AC…` — all on testnet.xrpl.org; 3/3
-signers endorsed every honest memo, 3/3 refused the lying one, the new node's root equals the last
-anchor.
+### Reference run (2026-12-14, v2)
+
+The run the README's "See it work" quotes: 130 s, every assertion green. The public testnet resets
+from time to time and takes these transactions with it; the run before this one (2026-10-05) went
+with the November 2026 reset. Pool `rKk9USXd3PZeuyeK2fCpyowXc14Qs5AGN7`, signers
+`rPdX41pMizDCv3aFBgEB3McqgRPZhGP9W5`, `rPUJf26sBzp6JFLqE3CCHMtgVp5MY3MMSW`,
+`rh2Q2p45oaKYVFf2VVURqA6VUVzgmHVJup`; Bob's fresh exit address `rGmcAQApok4bipUAeim9Dvk25iRGFt3sWK`.
+
+| Step | Transaction on testnet.xrpl.org |
+|---|---|
+| `SignerListSet`, 2 of 3 | [`4AFCAA49BD5E2D7607423C6A479112C7E2FA9410151DB7FCCD2F594C00A8EF3E`](https://testnet.xrpl.org/transactions/4AFCAA49BD5E2D7607423C6A479112C7E2FA9410151DB7FCCD2F594C00A8EF3E) |
+| `AccountSet asfDisableMaster` | [`03570E5DE2D26B3E77B7835E86DB0C9B43E2852478EA5DFDEADF77F05C46991D`](https://testnet.xrpl.org/transactions/03570E5DE2D26B3E77B7835E86DB0C9B43E2852478EA5DFDEADF77F05C46991D) |
+| deposit, Alice → pool, memo = bundle hash | [`694C52C0895AFC520AB71DAEB7D328DD62417350AD203695C35183E90A069AF4`](https://testnet.xrpl.org/transactions/694C52C0895AFC520AB71DAEB7D328DD62417350AD203695C35183E90A069AF4) |
+| anchor after the shield (260 B) | [`D334E4FAA37D7A26CBCE648A8BA139A88E71FD9F0C8761C13B632226A020BBBE`](https://testnet.xrpl.org/transactions/D334E4FAA37D7A26CBCE648A8BA139A88E71FD9F0C8761C13B632226A020BBBE) |
+| anchor after the private transfer (196 B) | [`9ABF6730FF68609180E53B2E5D42E2E0501E33D802E123E9DFAF54FBBD0D6FF3`](https://testnet.xrpl.org/transactions/9ABF6730FF68609180E53B2E5D42E2E0501E33D802E123E9DFAF54FBBD0D6FF3) |
+| anchor after the unshield (230 B) | [`AA86DA66402788F20F62E15E324D51F65A92C680775635425E94B688EAFF9032`](https://testnet.xrpl.org/transactions/AA86DA66402788F20F62E15E324D51F65A92C680775635425E94B688EAFF9032) |
+| payout, pool → Bob's fresh address, 2-of-3 | [`420F0AA2266AF1D88DB782FA91C3DE5E3B2C73D43A121E8AB29EB696D02BB5C7`](https://testnet.xrpl.org/transactions/420F0AA2266AF1D88DB782FA91C3DE5E3B2C73D43A121E8AB29EB696D02BB5C7) |
+
+3/3 signers endorsed every honest memo and refused the lying one; Bob's reveal on a signer's state
+showed one note, spent, balance 0; the new node rebuilt from the three anchors plus the mirror with
+every deposit re-validated and reached the last anchored root; the lagging signer refused, then caught
+up from the ledger.
 
 ## 2b. Through the quorum services — `e2e/testnet/run-services.mjs` (manual)
 
