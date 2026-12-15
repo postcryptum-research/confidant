@@ -67,7 +67,7 @@ Testnet only. Notes are non-custodial. The pool account and the proof verificati
 Links
 Site: https://confidant.im
 How it works: https://confidant.im/how-it-works.html
-Code and design of record: https://github.com/kupermind/confidant
+Code and design of record: https://github.com/postcryptum-research/confidant
 The Mastercard-track demo video is a separate upload.
 
 Built at the AI & Fintech XRPL Hackathon, New York, October 24–25, 2026. Track: Lending & Borrowing; Mastercard AP4M sponsor prize.

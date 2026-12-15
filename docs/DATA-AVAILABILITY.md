@@ -7,7 +7,8 @@ survives?"*
 
 **Status 2026-10-23 (stage 0 done):** the public log is pinned on IPFS as one snapshot — CID
 `bafybeifgshmfpvfw75wbi5755urzjxejvjwv5lwds6lys6nelajd6etzda` (40 records, root `dd1a9a87…`; gateway https://gateway.pinata.cloud/ipfs/bafybeifgshmfpvfw75wbi5755urzjxejvjwv5lwds6lys6nelajd6etzda),
-the CID is on the ledger in a `confidant/snapshot` memo (tx `8CBBA25CC347…`), and a fresh
+the CID is on the ledger in a `confidant/snapshot` memo (tx
+`8CBBA25CC347F510E626467A4987EF2BC77744944483165E60D960445625C03B`), and a fresh
 `confidant-node --rebuild --mirror <gateway URL>` reached the live root with every proof re-verified. Taken with
 `backend/quorum/log-snapshot.mjs` after the pre-event pre-population; the pinning token lives in the host's
 environment, never in the repo. **Anyone reproduces the claim with one command:**
@@ -16,6 +17,12 @@ environment, never in the repo. **Anyone reproduces the claim with one command:*
 ledger, rebuilds a throwaway node from the ledger plus the object, and compares roots, counts and the fee ledger
 with the snapshot and the live pool — exit 0 only when everything matches; a stale or altered object makes the
 node refuse. The manual CI job runs it when given a `snapshot_url`.
+
+**Since the November 2026 testnet reset** that snapshot is a record, not something to reproduce: the reset
+wiped the pool account and the snapshot memo with every other testnet account, so the object stays pinned
+but the ledger half it was checked against is gone. The demo pool was rebuilt fresh
+(`docs/NODE-OPERATOR.md`, "Recovering after a public XRPL testnet reset"); a snapshot of the new pool can be
+taken and checked with the same two scripts.
 
 ## 1. The data, layer by layer
 
