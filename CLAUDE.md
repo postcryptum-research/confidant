@@ -79,8 +79,9 @@ Refer to people by role, never by name, in anything that reaches git (see hard r
 
 - **Never put a real person's name** in committed files, commit messages, or PR text. Use roles.
 - **No secrets** in the repo — keys, seeds, `.env`, `*.wallet.json`, `data/` stay gitignored.
-- End commit messages with: `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`
-- No "Generated with Claude Code" footers in PR descriptions.
+- **No Claude attribution of any kind** (ruling 2026-11-24): no `Co-Authored-By` or `Claude-Session`
+  trailers in commit messages; no "Generated with Claude Code" footers or links in PR descriptions,
+  comments or reviews.
 
 ## Commands
 
