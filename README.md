@@ -11,6 +11,9 @@ operation on the holder's own machine, and inside the pool the ledger shows no s
 A k-of-N quorum of independent signers re-verifies every proof before it signs anything. The holder's
 full viewing key shows an auditor that holder's activity, on demand, and nobody else's.
 
+**Try it in your browser, on a laptop or a phone: [confidant.im](https://confidant.im).** It runs on XRPL testnet, so it
+is free: nothing to install, no sign-up, no real money.
+
 [![license: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 [![ci](https://github.com/postcryptum-research/confidant/actions/workflows/check.yml/badge.svg)](https://github.com/postcryptum-research/confidant/actions/workflows/check.yml)
 ![status: testnet](https://img.shields.io/badge/status-testnet-orange)
@@ -116,7 +119,7 @@ cargo run --release --example demo
 
 The same flow on XRPL testnet with a 2-of-3 quorum: [`e2e/testnet/README.md`](e2e/testnet/README.md).
 Running a signer: [`docs/NODE-OPERATOR.md`](docs/NODE-OPERATOR.md). Every local check, fuzzing included:
-[`CONTRIBUTING.md`](CONTRIBUTING.md#local-checks). In a browser: https://confidant.im.
+[`CONTRIBUTING.md`](CONTRIBUTING.md#local-checks).
 
 ## If the worst happens
 
