@@ -27,6 +27,8 @@ jobs:
       - run: rustup target add wasm32-unknown-unknown && cargo check -p confidant-wasm --target wasm32-unknown-unknown
       # Proving tests are release-profile heavy; `--release` keeps CI under control.
       - run: cargo test --workspace --release
+      # The crates.io copies still package and build; uploads nothing.
+      - run: scripts/publish-crates.sh
 
   coverage:
     name: coverage (100% of core lines)
