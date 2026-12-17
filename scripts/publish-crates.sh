@@ -44,7 +44,7 @@ def edit(path, pairs):
     p = f"{ws}/{path}"
     s = open(p).read()
     for old, new in pairs:
-        s, n = re.subn(old, lambda _: new, s, flags=re.M)
+        s, n = re.subn(old, lambda m: m.expand(new), s, flags=re.M)
         if n != 1:
             sys.exit(f"{path}: expected one match of {old!r}, found {n}")
     open(p, "w").write(s)
@@ -59,6 +59,8 @@ both = [(r'^version(\.workspace = true| = ".*")$', f'version = "{version}"'), (r
 edit("confidant/Cargo.toml", both + [(r'^name = "confidant-core"$', 'name = "confidant"')])
 edit("confidant/src/lib.rs", [(r"^//! # confidant-core$", "//! # confidant")])
 edit("confidant-node/Cargo.toml", both + [
+    # on crates.io `confidant-core` is an unrelated crate: the description names ours
+    (r"^(description = .*)confidant-core's Verifier", r"\1confidant's Verifier"),
     (r'^confidant-core = \{ path = "\.\./\.\./core" \}$',
      f'confidant-core = {{ package = "confidant", path = "../confidant", version = "={version}" }}')])
 # A published copy has no checkout to ask: its build names the commit recorded here.
