@@ -131,6 +131,7 @@ pub struct Swept {
 
 pub fn router<L: Ledger + 'static>(node: Arc<Node<L>>) -> Router {
     Router::new()
+        .route("/version", get(version))
         .route("/state", get(state::<L>))
         .route("/log", get(log::<L>))
         .route("/submit/shield", post(submit_shield::<L>))
@@ -162,6 +163,17 @@ pub fn router<L: Ledger + 'static>(node: Arc<Node<L>>) -> Router {
         ))
         .layer(tower::limit::ConcurrencyLimitLayer::new(MAX_IN_FLIGHT))
         .with_state(node)
+}
+
+#[derive(Serialize)]
+pub struct VersionReport {
+    pub version: &'static str,
+}
+
+async fn version() -> Json<VersionReport> {
+    Json(VersionReport {
+        version: crate::BUILD,
+    })
 }
 
 async fn state<L: Ledger>(State(n): State<Arc<Node<L>>>) -> Json<confidant_core::PoolState> {

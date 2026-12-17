@@ -5,6 +5,8 @@ members = ["core", "backend/node", "backend/wallet", "frontend/wasm"]
 exclude = ["core/fuzz", "backend/node/fuzz"]
 
 [workspace.package]
+# The release number (#125): the four crates inherit it, backend/quorum/package.json repeats it (a test holds them equal).
+version = "0.1.0-pre.1"
 edition = "2021"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"

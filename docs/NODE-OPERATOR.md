@@ -91,6 +91,9 @@ public mirrors: `docs/DATA-AVAILABILITY.md`.
 ## Running it as services (`backend/`)
 
 - **Verifier node** (Rust): `confidant-node --listen 127.0.0.1:7001 --state data/n1.verifier-state.json --xrpl-rpc https://s.altnet.rippletest.net:51234 --pool <pool> --signers r1,r2,r3 --quorum 2`; add `--rebuild --mirror http://<any node>/log` to join from the ledger. It holds no keys. It **refuses to start** when the pool's on-ledger SignerList is not exactly `--signers` with `SignerQuorum == --quorum` and the master key disabled; when rebuilding, also when the `account_tx` scan does not start at the pool account's creation (partial-history server), when a memo's bundle is missing from the mirror or hashes differently, when a shield's deposit is missing or short, or when any root differs from its memo.
+- **Which commit runs:** `confidant-node --version` and the node's `GET /version` print `<number> (commit <40 hex>)`; the
+  coordinator's `GET /config.version` carries its own line and its node's. A tree without usable git needs
+  `CONFIDANT_COMMIT` (`backend/deploy/README.md`). It is what the service says of itself, not an attestation.
 - **Public log snapshot and its verification:** `npm run log:snapshot` (in `backend/quorum`) writes one JSON of the
   log, pins it (token from the environment) and can publish the CID on the ledger (`--memo`);
   `SNAPSHOT_URL=<gateway URL> NODE_BIN=<confidant-node> [COORDINATOR_URL=…] npm run snapshot:verify` rebuilds a

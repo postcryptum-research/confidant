@@ -22,7 +22,7 @@ import { timingSafeEqual } from "node:crypto";
 import { Client, multisign } from "xrpl";
 import { DEFAULT_PAYOUT_LLS_WINDOW, DEFAULT_ANCHOR_LLS_WINDOW } from "./lib.mjs";
 const ANCHOR_LLS_OFFSET = Math.floor(DEFAULT_ANCHOR_LLS_WINDOW / 3); // 20 ledgers ≈ 80 s
-import { serve, http, refuse, memoOf, MEMO_ANCHOR, resilientClient } from "./lib.mjs";
+import { serve, http, refuse, memoOf, MEMO_ANCHOR, resilientClient, buildLine } from "./lib.mjs";
 
 const env = process.env;
 function requireOperator(req) {
@@ -40,9 +40,10 @@ const SIGNERS = env.SIGNERS.split(",");
 const NODES = env.NODES.split(",");
 const PUBLIC_NODES = env.PUBLIC_NODES ? env.PUBLIC_NODES.split(",") : NODES.map((_, i) => `/node/${i}`);
 const QUORUM = Number(env.QUORUM);
+const BUILD = buildLine(); // once, at startup: the checkout may move on under a running process
 const client = resilientClient(new Client(XRPL_WS));
 await client.connect();
-console.error(`coordinator: node ${env.NODE_URL}, ${SIGNERS.length} signers, quorum ${QUORUM}, pool ${env.POOL}, port ${env.PORT} (holds no keys)`);
+console.error(`coordinator ${BUILD}: node ${env.NODE_URL}, ${SIGNERS.length} signers, quorum ${QUORUM}, pool ${env.POOL}, port ${env.PORT} (holds no keys)`);
 
 async function submitMultisigned(blobs, label) {
   const res = await client.submitAndWait(blobs.length === 1 ? blobs[0] : multisign(blobs));
@@ -92,7 +93,7 @@ async function anchorThroughQuorum(accepted, submission) {
 await serve(Number(env.PORT), {
   // READ-ONLY and PUBLIC FACTS ONLY (pool, sink, k-of-N, ws, explorer): nothing node-internal or secret may ever be added here.
   // The credential gate (XLS-70) is what the coordinator's own node enforces, read from it — never a separate setting.
-  "GET /config": async () => { const f = await http("GET", `${env.NODE_URL}/fees`); const pol = await http("GET", `${env.NODE_URL}/policy`).catch((e) => { console.error(`coordinator: /policy of my node failed (${e.message}) — /config reports no credential gate while the nodes may still enforce one`); return { credential: null }; }); return { network: env.NETWORK ?? "testnet", explorer: env.EXPLORER ?? "https://testnet.xrpl.org", xrplWs: XRPL_WS, pool: env.POOL, sink: env.SINK, quorum: QUORUM, signers: SIGNERS.length, fees: { shieldBps: f.shieldBps, unshieldBps: f.unshieldBps, treasury: f.treasury }, credential: pol.credential ?? null, nodes: PUBLIC_NODES }; },
+  "GET /config": async () => { const f = await http("GET", `${env.NODE_URL}/fees`); const pol = await http("GET", `${env.NODE_URL}/policy`).catch((e) => { console.error(`coordinator: /policy of my node failed (${e.message}) — /config reports no credential gate while the nodes may still enforce one`); return { credential: null }; }); const ver = await http("GET", `${env.NODE_URL}/version`).catch(() => null); return { version: { coordinator: BUILD, node: ver?.version ?? null }, network: env.NETWORK ?? "testnet", explorer: env.EXPLORER ?? "https://testnet.xrpl.org", xrplWs: XRPL_WS, pool: env.POOL, sink: env.SINK, quorum: QUORUM, signers: SIGNERS.length, fees: { shieldBps: f.shieldBps, unshieldBps: f.unshieldBps, treasury: f.treasury }, credential: pol.credential ?? null, nodes: PUBLIC_NODES }; },
   "GET /fees": async () => http("GET", `${env.NODE_URL}/fees`),
   // Moves accrued protocol fees from the pool account to the treasury: a multisigned Payment every
   // signer checks against its OWN node's fee ledger, then each node records the sweep it verified.

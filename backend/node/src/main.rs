@@ -1,4 +1,4 @@
-//! `confidant-node --listen 127.0.0.1:7001 --state data/n1.verifier-state.json --xrpl-rpc URL --pool rPOOL --signers r1,r2,r3 --quorum 2 [--fee-shield-bps N --fee-unshield-bps N --fee-treasury rT] [--screening-list FILE] [--screening-standby-ledgers N] [--mirror http://host/log] [--rebuild] [--pof-revealing-enabled]`
+//! `confidant-node --listen 127.0.0.1:7001 --state data/n1.verifier-state.json --xrpl-rpc URL --pool rPOOL --signers r1,r2,r3 --quorum 2 [--fee-shield-bps N --fee-unshield-bps N --fee-treasury rT] [--screening-list FILE] [--screening-standby-ledgers N] [--mirror http://host/log] [--rebuild] [--pof-revealing-enabled]`, or `confidant-node --version`
 //!
 //! Holds no keys. Refuses to start unless the pool account's on-ledger SignerList is exactly
 //! `--signers` with `SignerQuorum == --quorum` and the master key disabled. With `--rebuild` the node ignores its state file and rebuilds from the pool
@@ -25,6 +25,10 @@ fn die(msg: impl std::fmt::Display) -> ! {
 #[tokio::main]
 async fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--version") {
+        println!("confidant-node {}", confidant_node::BUILD);
+        return;
+    }
     let listen = arg(&args, "--listen").unwrap_or_else(|| "127.0.0.1:7001".into());
     let state = arg(&args, "--state").map(PathBuf::from);
     let rpc =
@@ -179,7 +183,8 @@ async fn main() {
         eprintln!("fees: OFF (no --fee-shield-bps / --fee-unshield-bps)");
     }
     eprintln!(
-        "confidant-node: pool {pool}, {} bundles, root {}, listening on {listen} (holds no keys; reads the ledger at {rpc})",
+        "confidant-node {}: pool {pool}, {} bundles, root {}, listening on {listen} (holds no keys; reads the ledger at {rpc})",
+        confidant_node::BUILD,
         verifier.state().bundle_count,
         &verifier.state().root[..16]
     );
