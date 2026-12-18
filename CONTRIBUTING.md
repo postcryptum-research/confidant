@@ -22,8 +22,11 @@ backend/wallet/  the demo wallet service: the fallback when WebAssembly is unava
 backend/deploy/  nginx, systemd, the re-provision runbook for a testnet reset
 frontend/        the static pages; wasm/ is the core behind wasm-bindgen
 e2e/testnet/     the end-to-end harnesses on XRPL testnet
-docs/            the design notes; audit/ holds the REQ/RESP record
+docs/            the design notes; audit/ holds the REQ/RESP record; releases/ the notes of each release
+scripts/         release-tag.sh and its test (a release's tag, declared in a pull request, placed by CI);
+                 publish-crates.sh (the crates.io copies, docs/RELEASES.md)
 hackathon/       material from the hackathon submission
+CHANGELOG.md     what changed for a user, a release a section (docs/RELEASES.md)
 ```
 
 ## Two kinds of change
@@ -32,6 +35,7 @@ hackathon/       material from the hackathon submission
 |---|---|---|
 | `core/`, `backend/` | the protocol: proofs, state, deposit binding, the quorum's signing path, the services | A written request to the audit session (`docs/audit/REQ-*.md`), its ruling (`RESP-*.md`) committed verbatim and indexed in `docs/audit/INDEX.md` before merge. Every new guard is mutation-tested (remove it, and its test must go red), and the table goes in the request. |
 | `frontend/`, `e2e/`, `docs/`, `hackathon/` | the pages, the harnesses, the documentation | An ordinary pull request with green CI. |
+| `docs/releases/` | a release's notes, which declare its tag | The pull request of the one who prepares the release, with the release's section of `CHANGELOG.md`; the other account merges, and CI places the tag on the commit the notes name. No tag by hand ([`docs/RELEASES.md`](docs/RELEASES.md)). |
 
 Both go through a branch and a pull request; `main` changes only by a PR with green CI. Keep `SPEC.md`,
 `SPEC.ru.md`, `ROADMAP.md` and `docs/` in step with the code in the same PR. When an endpoint or a response
@@ -44,7 +48,9 @@ shape changes, update `docs/API-BOUNDARY.md` and its Russian mirror too.
 - honest labels: the claims in the README's "What we claim, and what we don't" hold in every text, and CI
   checks their markers in `README.md`, `SPEC.md` and `SPEC.ru.md`;
 - 100% line coverage on `core/`, 95% on `backend/node`, 90% on `backend/wallet`;
-- roles, never names, in anything that reaches git.
+- roles, never names, in anything that reaches git;
+- `CHANGELOG.md` is edited by a pull request only when it fixes a finding or alters what a tagged release
+  does; the rest is gathered when a release is prepared ([`docs/RELEASES.md`](docs/RELEASES.md#the-changelog)).
 
 ## Local checks
 

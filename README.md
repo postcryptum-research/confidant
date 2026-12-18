@@ -176,7 +176,8 @@ New here? [How it works](https://confidant.im/how-it-works.html), the idea on on
 [Core API](docs/CORE-API.md) · [Proof of funds](docs/PROOF-OF-FUNDS.md) ·
 [Data availability](docs/DATA-AVAILABILITY.md) · [Why Halo 2](docs/WHY-HALO2.md) ·
 [Compared with STRK20](docs/COMPARISON-STRK20.md) · [End-to-end tests](docs/E2E.md) ·
-[The pages](frontend/README.md) · [Audit record](docs/audit/INDEX.md)
+[The pages](frontend/README.md) · [Audit record](docs/audit/INDEX.md) ·
+[Releases](docs/RELEASES.md) · [Changelog](CHANGELOG.md)
 
 ## License
 
