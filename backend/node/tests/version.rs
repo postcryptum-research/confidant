@@ -79,12 +79,16 @@ fn the_binary_prints_its_line_without_any_other_argument() {
     assert!(out.status.success());
     let line = String::from_utf8(out.stdout).unwrap();
     assert_eq!(line, format!("confidant-node {}\n", confidant_node::BUILD));
-    // Built here, so it names this checkout.
+    // Built here: this checkout's commit; in a tree without git, what the build was told, or nothing.
     let head = git(
         Path::new(env!("CARGO_MANIFEST_DIR")),
         &["rev-parse", "HEAD"],
-    )
-    .unwrap();
-    let expected = format!("{} (commit {head}", env!("CARGO_PKG_VERSION"));
+    );
+    let expected = match (head, option_env!("CONFIDANT_COMMIT")) {
+        (Some(head), _) => format!("commit {head}"),
+        (None, Some(said)) => format!("commit {said})"),
+        (None, None) => "commit not recorded)".to_owned(),
+    };
+    let expected = format!("{} ({expected}", env!("CARGO_PKG_VERSION"));
     assert!(confidant_node::BUILD.starts_with(&expected), "{line}");
 }

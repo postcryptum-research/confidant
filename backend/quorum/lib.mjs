@@ -26,6 +26,16 @@ export function buildLine(dir = import.meta.dirname, said = process.env.CONFIDAN
   return `${version} (${from ?? "commit not recorded"})`;
 }
 
+/** `load()` once per `ttlMs` while it answers; a `null` answer is asked again on the next call. For a value
+ *  that changes only when a process restarts, read on every page load (the node's version line). */
+export function cached(load, ttlMs = 60_000, now = Date.now) {
+  let value = null, at = 0;
+  return async () => {
+    if (value === null || now() - at >= ttlMs) { value = await load(); at = now(); }
+    return value;
+  };
+}
+
 export const MEMO_ANCHOR = "confidant/anchor";
 export const MEMO_SHIELD = "confidant/shield";
 

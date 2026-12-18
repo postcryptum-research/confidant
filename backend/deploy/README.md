@@ -69,7 +69,9 @@ A wasm export added in `frontend/wasm/src/lib.rs` is not live until both bundles
 **Which commit runs** (`GET /config.version`, `confidant-node --version`). A git checkout names its own commit. A
 host that gets its files by sync has no usable git, so name the commit in both places: at the build, and for the
 coordinator in `env/commit.env` (optional in the unit; kept apart because `render-env.mjs` and `reprovision.sh`
-rewrite the other env files). Sync the whole tree of that commit, not single files, and write it on every sync:
+rewrite the other env files). Sync the whole tree of that commit, not single files, and write it on every sync.
+A line marked `with uncommitted changes` on a host with git often means only that `cargo build` rewrote
+`Cargo.lock`: commit the lock file rather than look for a changed source:
 
 ```bash
 CONFIDANT_COMMIT=<40 hex> cargo build --release --bin confidant-node --example cli

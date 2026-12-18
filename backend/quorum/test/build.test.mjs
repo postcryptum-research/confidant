@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { buildLine } from "../lib.mjs";
+import { buildLine, cached } from "../lib.mjs";
 
 const SAID = "0123456789abcdef0123456789abcdef01234567";
 const tree = (place) => {
@@ -43,4 +43,15 @@ test("package.json, its lock file and the crates carry one release number", () =
   const { version } = JSON.parse(read("../package.json")), lock = JSON.parse(read("../package-lock.json"));
   assert.equal(/^version = "(.+)"$/m.exec(read("../../../Cargo.toml"))[1], version);
   assert.deepEqual([lock.version, lock.packages[""].version], [version, version]);
+});
+
+test("cached: one load per period while it answers; a null answer is asked again", async () => {
+  let t = 0, loads = 0, answer = "a";
+  const get = cached(async () => { loads++; return answer; }, 60_000, () => t);
+  assert.equal(await get(), "a"); t = 59_999; answer = "b";
+  assert.equal(await get(), "a", "within the period"); assert.equal(loads, 1);
+  t = 60_000; assert.equal(await get(), "b", "after it"); assert.equal(loads, 2);
+  let n = 0; const none = cached(async () => (++n === 3 ? "up" : null), 60_000, () => 0);
+  assert.equal(await none(), null); assert.equal(await none(), null); assert.equal(await none(), "up");
+  assert.equal(await none(), "up"); assert.equal(n, 3);
 });

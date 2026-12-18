@@ -56,6 +56,15 @@ fmt, clippy -D warnings, the wasm32 check: clean. The real coordinator over a st
 carries both lines, and node is null when the stub has no /version.
 Not run: the testnet e2e, which gained one assertion on /config.version (its pattern checked offline).
 
+== Changed after review (2026-12-18, before any ruling) ==
+- The coordinator caches its node's line: GET /config is the first request of every page load, and the
+  line changes only when the node restarts. lib.mjs cached(): one load a minute while the node answers;
+  a null answer (no /version, node down) is asked again on the next call. Tests: test/build.test.mjs.
+  Mutants: the period removed (every call loads) -> red; the null retry removed (null kept a minute) -> red.
+- tests/version.rs: a build from a tree without git now expects CONFIDANT_COMMIT's commit, or
+  "commit not recorded", instead of failing on the missing checkout. Run from a git archive both ways.
+- backend/deploy/README.md: a rewritten Cargo.lock alone marks the line "with uncommitted changes".
+
 == Questions ==
 Q1 Is a self-reported commit on a public route acceptable? The repository is public, so it tells a reader
    which published code runs and nothing else.
