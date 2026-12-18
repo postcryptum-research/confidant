@@ -42,7 +42,8 @@ would no longer package fails there.
 
 ## Publishing (the owner's steps)
 
-A version can be yanked but never deleted. From a clean checkout of the commit to publish:
+A version can be yanked but never deleted. From a clean checkout of the commit to publish, with cargo 1.90
+or later (`cargo publish --workspace`):
 
 1. `scripts/publish-crates.sh`: the check. It packages and builds both crates under a number that is never
    published, and uploads nothing. Read its output: a warning that the lock file holds a yanked version is

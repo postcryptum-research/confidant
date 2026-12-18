@@ -6,6 +6,7 @@
 #
 #   scripts/publish-crates.sh                          check: package and build both, upload nothing
 #   VERSION=x.y.z scripts/publish-crates.sh --publish  upload (after `cargo login`; the owner's step)
+# Needs cargo 1.90 or later (`cargo publish --workspace`).
 # Further arguments go to cargo publish (`--exclude confidant` after an upload that stopped partway).
 #
 # The copies differ from the tree in: the version, the core's name, the page on crates.io
