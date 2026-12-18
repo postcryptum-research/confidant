@@ -51,7 +51,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, as release.yml
         with:
           persist-credentials: false
       # Refused here, before anything is built: a number or a commit of the wrong shape, a crate that is not
@@ -68,12 +68,14 @@ jobs:
           git fetch --quiet origin "refs/tags/v$VERSION:refs/tags/v$VERSION"
           on="$(git rev-parse "v$VERSION^{commit}")"
           [ "$on" = "$COMMIT" ] || { echo "the tag v$VERSION is on $on, not on $COMMIT"; exit 1; }
+          # the notes on main, whatever branch this run was started from
           notes="docs/releases/v$VERSION.md"
-          [ -f "$notes" ] || { echo "$notes is not on this branch: the release's pull request is not merged"; exit 1; }
-          grep -Fq "$COMMIT" "$notes" || { echo "$notes does not name $COMMIT: no agreed release of it"; exit 1; }
+          git fetch --quiet origin "+refs/heads/main:refs/remotes/origin/main"
+          text="$(git show "origin/main:$notes" 2>/dev/null)" || { echo "$notes is not on main: the release's pull request is not merged"; exit 1; }
+          grep -Fq "$COMMIT" <<<"$text" || { echo "$notes on main does not name $COMMIT: no agreed release of it"; exit 1; }
           echo "v$VERSION is on $COMMIT, and $notes, the agreement to the tag, names it"
       - name: the tagged commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, as release.yml
         with:
           ref: ${{ inputs.commit }}
           path: release
@@ -97,7 +99,7 @@ jobs:
       contents: read
     steps:
       - name: the tagged commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, as release.yml
         with:
           ref: ${{ inputs.commit }}
           persist-credentials: false
