@@ -10,10 +10,11 @@ not ours. The release rule itself is being agreed in #125.
 |---|---|---|
 | crates.io | [`confidant`](https://crates.io/crates/confidant) | the core: the holder's `Wallet` and the signers' `Verifier` (`core/`, named `confidant-core` in this tree) |
 | crates.io | [`confidant-node`](https://crates.io/crates/confidant-node) | the verifier node (`backend/node/`) |
+| npm | `@confidant` | the scope for our npm packages; held empty, nothing is published there |
 
 The crate called `confidant-core` on crates.io is an unrelated project. The demo wallet service
 (`backend/wallet/`) and the browser wallet (`frontend/wasm/`) are not published. No package on npm or PyPI is
-ours.
+ours; the npm scope `@confidant` is held since 2026-12-18 (UTC), so that nobody else publishes under it.
 
 ## What is published
 
