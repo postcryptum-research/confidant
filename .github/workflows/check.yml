@@ -139,6 +139,19 @@ jobs:
                { prev = $0 }
                END { exit bad }' SPEC.ru.md
 
+  release-tag:
+    # A release's tag is declared by docs/releases/<tag>.md and placed by the release workflow on the merge
+    # (docs/RELEASES.md); here the declaration is checked, and the script's own cases run.
+    name: release-tag (declaration check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: scripts/release-tag-test.sh
+      - run: scripts/release-tag.sh        # "tag=<tag> commit=<commit>" if merging this tree would place one
+
   e2e-testnet:
     # Manual only: real XRPL testnet Payments via the faucet. Run from the Actions tab.
     name: e2e on XRPL testnet (manual)

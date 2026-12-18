@@ -74,6 +74,11 @@ Refer to people by role, never by name, in anything that reaches git (see hard r
   (`docs/audit/REQ-*` → `RESP-*`, committed verbatim, indexed in `docs/audit/INDEX.md`). Mutation-test
   every new guard (remove it → its test must go red) and report the table in the REQ.
 - Keep `SPEC.md`, `SPEC.ru.md`, `ROADMAP.md` and `docs/` in sync with the code in the same PR.
+- **Releases** (`docs/RELEASES.md`, agreed in #125): a release is a tag `vX.Y.Z-pre.N` on the commit a full
+  internal audit read, with its fixes re-read. It is declared by `docs/releases/<tag>.md` in a pull request
+  the other account merges; CI places the tag, nobody by hand; no tag between full audits; no binaries.
+- **Changelog:** a pull request edits `CHANGELOG.md` only when it fixes a finding or lands after a tag and
+  alters what the tagged release does. The rest is gathered when a release is prepared.
 
 ## Hard rules for git (public repo hygiene)
 
