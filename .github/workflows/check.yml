@@ -53,6 +53,20 @@ jobs:
       # The demo wallet service (UI prototype): store + HTTP tested against an in-process verifier.
       - run: cargo llvm-cov -p confidant-wallet --all-targets --ignore-filename-regex '(main|rpc)\.rs' --fail-under-lines 90
 
+  crates:
+    # The crates.io copies (docs/RELEASES.md) still package and build; uploads nothing. Its own job: a
+    # second build of both crates, in parallel with the core gate rather than after it.
+    name: crates (publish check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # `cargo publish --workspace` needs cargo 1.90 or later
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: publish-check
+      - run: scripts/publish-crates.sh
+
   quorum:
     # The signer sidecar's "no blind signing" guard (tx shape vs. its own node's endorsement) is pure
     # and unit-tested without a ledger; the services themselves run in the manual testnet job.
