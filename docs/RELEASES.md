@@ -143,12 +143,28 @@ would no longer package fails there.
 
 ## Publishing (the owner's steps)
 
-A version can be yanked but never deleted. From a clean checkout of the commit to publish, with cargo 1.90
-or later (`cargo publish --workspace`):
+A version can be yanked but never deleted, so the crates are published from a release's tag and from
+nothing else. Two ways:
 
-1. `scripts/publish-crates.sh`: the check. It packages and builds both crates under a number that is never
-   published, and uploads nothing. Read its output: a warning that the lock file holds a yanked version is
-   fixed before publishing.
-2. Logged in to crates.io: `VERSION=<number> scripts/publish-crates.sh --publish`. After an upload that
-   stopped partway, rerun it with `--exclude confidant`.
-3. Then update the table above in a pull request.
+- **By the workflow `publish-crates`,** with no token stored anywhere (crates.io's "trusted publishing"). One
+  owner starts it,
+  `gh workflow run publish-crates.yml -f version=<number> -f commit=<the tagged commit, all 40 characters> -f publish=true`,
+  and the other approves it at the environment `crates-io`. Without `publish=true` it runs its check alone:
+  run that first. It refuses unless the tag `v<number>` is on that commit and the release's notes on `main`
+  name it, and it publishes the tagged commit as that commit's own script packages it. crates.io gives the
+  run a token for 30 minutes and for these two crates only; the token is in the upload step alone, which
+  builds nothing. After an upload that stopped partway, start it again with `-f exclude=confidant`. The
+  environment `crates-io` exists since 2026-12-18: required reviewers who cannot approve their own run, no
+  bypass for administrators, deployment limited to `main`. Once, before its first use, the owner's step: in
+  the settings of each of the two crates on crates.io, under "Trusted Publishing", a GitHub entry with the
+  owner `postcryptum-research`, the repository `confidant`, the workflow's file name `publish-crates.yml`
+  and the environment `crates-io`.
+- **By hand,** from a clean checkout of the tagged commit, with cargo 1.90 or later (`cargo publish
+  --workspace`):
+  1. `scripts/publish-crates.sh`: the check. It packages and builds both crates under a number that is
+     never published, and uploads nothing. Read its output: a warning that the lock file holds a yanked
+     version is fixed before publishing.
+  2. Logged in to crates.io: `VERSION=<number> scripts/publish-crates.sh --publish`. After an upload that
+     stopped partway, rerun it with `--exclude confidant`.
+
+Either way, update the table above in a pull request afterwards.
