@@ -95,6 +95,7 @@ async function main() {
     //      the note is credited net of the shield fee the nodes take; unshields pay out net too.
     const cfg = await http("GET", `${C}/config`);
     assert(cfg.fees && cfg.fees.treasury === config.treasury && cfg.fees.shieldBps === config.fees.shieldBps, `config fees ${JSON.stringify(cfg.fees)}`);
+    assert([cfg.version?.coordinator, cfg.version?.node].every((v) => /^\S+ \((commit [0-9a-f]{40}(, with uncommitted changes)?|commit not recorded)\)$/.test(v)), `config version ${JSON.stringify(cfg.version)}`);
     const feeOf = (drops, bps) => String(Math.floor((Number(drops) * bps) / 10000));
     const SHIELD_FEE = feeOf(DEPOSIT_DROPS, cfg.fees.shieldBps), NET = String(Number(DEPOSIT_DROPS) - Number(SHIELD_FEE));
     const built = alice("build-shield", NET, `${DIR}/shield.json`, LOG);

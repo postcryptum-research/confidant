@@ -1,6 +1,6 @@
 [package]
 name = "confidant-core"
-version = "0.0.1"
+version.workspace = true
 description = "Confidant: XRPL-agnostic shielded-pool core (Orchard circuits, commitment tree, nullifiers, auditor reveal)"
 edition.workspace = true
 rust-version.workspace = true

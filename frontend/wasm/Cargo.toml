@@ -1,6 +1,6 @@
 [package]
 name = "confidant-wasm"
-version = "0.0.1"
+version.workspace = true
 description = "Confidant wallet for the browser: confidant-core's Wallet behind wasm-bindgen — keys, notes, proving and signing never leave the page"
 edition.workspace = true
 rust-version.workspace = true

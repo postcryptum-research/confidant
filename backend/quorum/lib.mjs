@@ -2,9 +2,39 @@
 // shape checks a signer enforces, pool setup, and launching a whole quorum locally.
 
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync, chmodSync, existsSync, readFileSync } from "node:fs";
 import { Client, Wallet, convertStringToHex, convertHexToString, DisconnectedError, NotConnectedError, hashes } from "xrpl";
+
+/** `<number> (commit <40 hex>)` of the services in `dir`, the same line and the same order of sources as
+ *  confidant-node (backend/node/build_commit.rs): the checkout, then CONFIDANT_COMMIT for a host that gets
+ *  its files by sync and has no usable git, else "commit not recorded". A label never stops a service. */
+export function buildLine(dir = import.meta.dirname, said = process.env.CONFIDANT_COMMIT) {
+  const { version } = JSON.parse(readFileSync(`${dir}/package.json`, "utf8"));
+  const git = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  let from = null;
+  try {
+    // a copy unpacked inside another repository is not that repository's commit
+    if (git("rev-parse", "--show-prefix") === "backend/quorum/") {
+      from = `commit ${git("rev-parse", "HEAD")}${git("status", "--porcelain", "--untracked-files=no", "--", ".") ? ", with uncommitted changes" : ""}`;
+    }
+  } catch { /* no git, or no checkout here */ }
+  if (!from && said) {
+    if (/^[0-9a-f]{40}$/.test(said)) from = `commit ${said}`;
+    else console.error("CONFIDANT_COMMIT is not a full commit id (40 hex characters): ignored");
+  }
+  return `${version} (${from ?? "commit not recorded"})`;
+}
+
+/** `load()` once per `ttlMs` while it answers; a `null` answer is asked again on the next call. For a value
+ *  that changes only when a process restarts, read on every page load (the node's version line). */
+export function cached(load, ttlMs = 60_000, now = Date.now) {
+  let value = null, at = 0;
+  return async () => {
+    if (value === null || now() - at >= ttlMs) { value = await load(); at = now(); }
+    return value;
+  };
+}
 
 export const MEMO_ANCHOR = "confidant/anchor";
 export const MEMO_SHIELD = "confidant/shield";

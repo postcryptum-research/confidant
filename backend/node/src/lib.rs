@@ -6,6 +6,7 @@
 //! from the pool account's anchor memos on startup.
 //!
 //! - `GET /state`, `GET /log?from=N` — public state and the mirror wallets sync from.
+//! - `GET /version` — the release number and the commit this binary was built from ([`BUILD`]).
 //! - `POST /submit/shield|transfer|unshield` — accept a client-built bundle; for a shield the node
 //!   looks the deposit up on the ledger itself.
 //! - `POST /endorse` — a signer's whole duty ([`Verifier::endorse`]), idempotent for retries; for a
@@ -29,6 +30,15 @@
 //!
 //! The XRPL *transactions* (anchor memo Payments, payouts) are signed by the Node.js signer
 //! sidecar next to this node, only after this node endorsed — see `backend/quorum/`.
+
+/// `<number> (commit <40 hex>)`, as `--version` and `GET /version` print it. What the binary says of
+/// itself, for matching a deployment to a release; not an attestation.
+pub const BUILD: &str = concat!(
+    env!("CARGO_PKG_VERSION"),
+    " (",
+    env!("CONFIDANT_BUILT_FROM"),
+    ")"
+);
 
 pub mod address;
 pub mod credential;
