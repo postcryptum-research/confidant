@@ -1,5 +1,6 @@
 {
   "name": "confidant-quorum",
+  "version": "0.1.0-pre.1",
   "private": true,
   "type": "module",
   "description": "Confidant quorum services: signer sidecars (hold the XRPL keys, sign only after their own verifier node endorsed) and the coordinator (fans out, assembles k-of-N multisig, submits anchors and payouts). xrpl.js owns every XRPL transaction; the Rust node only reads the ledger.",

@@ -784,6 +784,9 @@ async fn http_surface_maps_errors_and_round_trips() {
     let (s, v) = call(&app, "GET", "/state", None).await;
     assert_eq!(s, StatusCode::OK);
     assert_eq!(v["bundleCount"], 0);
+    let (s, v) = call(&app, "GET", "/version", None).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(v, json!({ "version": confidant_node::BUILD }));
     let (s, v) = call(&app, "GET", "/log?from=0", None).await;
     assert_eq!(s, StatusCode::OK);
     assert_eq!(v["records"].as_array().unwrap().len(), 0);
@@ -2382,6 +2385,7 @@ async fn http_surface_survives_malformed_oversized_and_mistyped_input_without_5x
         "/log?from=x",
         "/fees",
         "/policy",
+        "/version",
         "/nope",
         "/log?from=0&from=1",
     ] {

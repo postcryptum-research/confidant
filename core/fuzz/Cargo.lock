@@ -180,7 +180,7 @@ dependencies = [
 
 [[package]]
 name = "confidant-core"
-version = "0.0.1"
+version = "0.1.0-pre.1"
 dependencies = [
  "blake2b_simd",
  "hex",

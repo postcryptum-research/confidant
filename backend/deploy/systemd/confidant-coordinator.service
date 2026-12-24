@@ -13,6 +13,8 @@ Group=confidant
 WorkingDirectory=/srv/confidant/repo/backend/quorum
 EnvironmentFile=/srv/confidant/env/common.env
 EnvironmentFile=/srv/confidant/env/coordinator.env
+# optional: CONFIDANT_COMMIT, the commit of the synced files (backend/deploy/README.md)
+EnvironmentFile=-/srv/confidant/env/commit.env
 ExecStart=/usr/bin/node /srv/confidant/repo/backend/quorum/coordinator.mjs
 Restart=on-failure
 RestartSec=3

@@ -1,6 +1,6 @@
 [package]
 name = "confidant-wallet"
-version = "0.0.1"
+version.workspace = true
 description = "Confidant demo wallet service: HTTP over confidant-core's Wallet for the UI prototype — holds the demo wallets' spending keys on the host it runs on (production: run it on the holder's machine)"
 edition.workspace = true
 rust-version.workspace = true

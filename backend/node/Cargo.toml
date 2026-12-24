@@ -1,6 +1,6 @@
 [package]
 name = "confidant-node"
-version = "0.0.1"
+version.workspace = true
 description = "Confidant verifier node: HTTP over confidant-core's Verifier, with on-ledger deposit lookup, idempotent endorse and a startup scanner (rebuild_checked from the pool account's anchor memos)"
 edition.workspace = true
 rust-version.workspace = true
