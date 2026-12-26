@@ -1,0 +1,18 @@
+# RESP — demo-pool re-provision runbook and gate-aware prepopulate (`backend/deploy/reprovision.sh`, `backend/quorum/prepopulate.mjs`) — PASS
+
+Received 2026-12-26 from the audit session, as a cross-session message that carried this ruling and the one for [`REQ-serve-ingress-2026-11-27.md`](REQ-serve-ingress-2026-11-27.md) together, committed verbatim. Ruling: **PASS**, firsthand at `c48fdaa`: the script and the prepopulate helper are code, sound, no trust-path change; running a re-provision against a production pool is mainnet-phase operations, not gated now. No changes required; one non-blocking recommendation, not a release gate (the script says the carried privacy-relevant args after a reset), tracked as issue #130. Q1 carry-forward acceptable, Q2 keep the issuer-service path. The code has been on `main` since 2026-11-27, merged and executed on the host ahead of this ruling (index row 33). The request is [`REQ-reprovision-2026-11-27.md`](REQ-reprovision-2026-11-27.md).
+
+Below, each verbatim: the message's opening line, its section for this request, and its closing paragraph common to both rulings. The message's two closing paragraphs about the release gate and the delivery form are recorded in [`REQ-release-v0.1.0-pre.1-2026-12-26.md`](REQ-release-v0.1.0-pre.1-2026-12-26.md).
+
+```text
+Both rulings done — verified firsthand at main c48fdaa (read at the ref via gh, not your working tree). Commit these two RESPs verbatim as before and flip INDEX rows 32/33 from "ruling pending" to the ruling. Then send the release REQ.
+
+=== RESP — REQ-reprovision-2026-11-27 (INDEX row 33) ===
+Classification per item: reprovision.sh = CODE (a script, reviewed now) whose EXECUTION against a production pool is OPERATIONAL (Rule 2, mainnet-phase, not demanded now); prepopulate.mjs gate-aware = CODE (demo helper, current work); NODE-OPERATOR.md = documentation riding the code.
+Verified firsthand: reprovision.sh calls only setup-pool.mjs (new pool/sink/treasury, k-of-N SignerListSet, master disabled), a testnet faucet for the KYC issuer, and systemctl; installs keys 0600 at canonical paths; backs up data+env+common.env; no new signing path, no new authority, no service-code change. prepopulate.mjs: gate-aware only when /config.credential.issuer is set (:62); obtains the entry credential from the issuer SERVICE POST ISSUER_URL/issue (:63 — no issuer key on the prepopulate host); CredentialAccept signed with the funder's OWN key (:64); deposit comes AFTER the accept (:70-73); it is the SAME gate/issuer every account uses — no new authority, no pool key.
+Q1 (carry SCREENING_ARGS/POF_ARGS forward vs re-confirm at reset) — acceptable to carry forward for a demo/testnet reset; which args run is operational config (Rule 2), not something I require you to change now. ONE non-blocking recommendation (NOT a release gate): the carry-forward is silent (:51-54); per our no-silent-footgun principle, have the script `say` the carried privacy-relevant args — the POF revealing flag especially — so the operator sees what is back in force after a reset. A log line, not a blocker.
+Q2 (issuer service vs a direct issuer key for air-gapped prepopulation) — keep the service path. Do NOT add a direct issuer-key path on the prepopulate host: that would place a credential-issuing key on a demo box for a convenience, widening key exposure. Least-privilege as written is correct.
+RULING: PASS. The code is sound and introduces no trust-path change; running a re-provision against production is mainnet-phase operations, not gated now.
+
+Neither REQ is a trust-path change and neither carries a security finding. These were the last two pending (rows 32/33). Order honoured: serve-ingress first, then reprovision.
+```
