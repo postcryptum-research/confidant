@@ -43,9 +43,10 @@ on a release is `vX.Y.Z` and a pre-release of a version `vX.Y.Z-pre.N`: the two 
 `scripts/release-tag.sh` accepts, and nothing else. Which rulings a release had is in its notes, with
 each ruling's place in `docs/audit/`; it is not in the tag's name.
 
-What runs says what it runs: the node and the coordinator name the commit they were built from, and
-`/api/config` carries it, so that a visitor can match the demo to a tag (#125, the owner's pull request;
-until it lands, the operator reads the commit on the host).
+What runs says what it runs: the node and the coordinator report `<number> (commit <40 hex>)`, the
+commit they were built from, in `confidant-node --version`, `GET /version` and the `version` field of
+`GET /config` (`/api/config` on the demo), so that a visitor can match the demo to a tag (#126). The line
+is self-reported and nothing decides on it; a gate on it would be a design change through review.
 
 ## When a release is made
 
@@ -121,11 +122,10 @@ section and keep the tagged commit, the numbers, the deployment and the rulings.
 
 | Tag | Date (UTC) | Commit | Audit | Notes |
 |---|---|---|---|---|
+| `v0.1.0-pre.1` | 2026-12-26 | `40c162ad6097b3cfb062c7b0315aa7fd96c1176e` | [`RESP-release-v0.1.0-pre.1-2026-12-26.md`](audit/RESP-release-v0.1.0-pre.1-2026-12-26.md) | [`docs/releases/v0.1.0-pre.1.md`](releases/v0.1.0-pre.1.md) |
 
-No release yet. The first, `v0.1.0-pre.1`, is prepared in
-[#125](https://github.com/postcryptum-research/confidant/issues/125). The tag `pre-hackathon`
-(2026-10-24, `c48283c2f6db7f2ee69505cd1f263acb5a3a2f4c`) is the baseline marker of the hackathon, not a
-release.
+The tag `pre-hackathon` (2026-10-24, `c48283c2f6db7f2ee69505cd1f263acb5a3a2f4c`) is the baseline marker of
+the hackathon, not a release.
 
 ## What the published crates differ in
 
