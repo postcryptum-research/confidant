@@ -204,7 +204,8 @@
   <h1>Check a borrower's proof of funds</h1>
   <p class="lede">A borrower who holds XRP in the Confidant pool can prove, without unshielding, that they control at least a
     given amount — and have the pool's signers write that verdict on their XRPL account as an expiring <b>credential</b>.
-    You need only their XRPL address: this page reads the credential from the ledger. No file changes hands.</p>
+    You need only their XRPL address: this page reads the credential from the ledger. No file changes hands.
+    <b>New proofs are switched off in this demo</b> until the proof no longer shows the signers' nodes which notes it covers.</p>
 
   <div class="card">
     <div class="row"><input type="text" id="account" class="mono" placeholder="Borrower's XRPL address, r…" autocomplete="off" spellcheck="false" aria-label="Borrower's XRPL address"><button class="btn primary" id="btn-check" type="button">Check</button></div>
@@ -269,7 +270,7 @@
       const { validated, objects } = await readCredentials(account);
       const acct = `<a class="mono" href="${cfg.explorer}/accounts/${esc(account)}" target="_blank" rel="noopener">${esc(account)}</a>`;
       const hit = objects.find((o) => o.Issuer === cfg.pool && String(o.CredentialType).toUpperCase() === POF_TYPE);
-      if (!hit) { msg("result", `<b>No proof of funds on this account.</b> ${acct} holds no credential from the pool account <span class="mono">${esc(cfg.pool)}</span>. The borrower opens the app, <b>Prove funds</b>, presses the one button, and the credential is on the ledger about a minute later.`, "warn"); return; }
+      if (!hit) { msg("result", `<b>No proof of funds on this account.</b> ${acct} holds no credential from the pool account <span class="mono">${esc(cfg.pool)}</span>. New proofs are switched off in this demo, so a borrower cannot add one now.`, "warn"); return; }
       const uriText = hexToText(hit.URI ?? ""), u = parsePofUri(uriText);
       if (!u) { msg("result", `${acct} holds a credential from the pool, but its URI is not a proof-of-funds record this page understands: <span class="mono">${esc(uriText)}</span>`, "warn"); return; }
       const now = Math.floor(Date.now() / 1000) - RIPPLE_EPOCH;

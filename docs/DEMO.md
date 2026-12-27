@@ -77,8 +77,10 @@ too. The app does the gate under the hood.
 
 ## Proof of funds (feature C) — the lender on stage, under the 2026-10-25 ruling
 
-The demo nodes run with `--pof-revealing-enabled` (the path is off by default since the Tier-4 ruling; the flag is the
-operator's deliberate choice for this demo, set in the node units on the host).
+**Off since December 2026.** The demo nodes no longer run with `--pof-revealing-enabled`, and the app hides the **Prove
+funds** tab, so this beat cannot be shown on the public demo. It stays here as the script of the hackathon demo. Showing
+it again in a controlled demo takes both: the flag on every node, and the `hidden` attribute off `tabbtn-prove` and
+off the line before it in `frontend/index.html`.
 
 Say first, in one sentence: "this is a demo of the flow — the proof as built reveals the proven notes' nullifiers to
 whoever verifies it, so the holder's next spend of those notes is linkable; the real feature is a circuit that proves

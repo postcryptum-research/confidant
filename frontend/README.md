@@ -8,7 +8,7 @@ so the spending key, the notes, the proving and the signing stay in the browser.
 
 | Page | Served at | What it is |
 |---|---|---|
-| `index.html` + `wallet-worker.js` | `/` | The app: create a wallet, shield, pay inside the pool, unshield, **Prove funds**. `xrpl.js` in the page does the faucet and the deposit Payment with the bundle-hash memo; the coordinator is called through `/api/`. |
+| `index.html` + `wallet-worker.js` | `/` | The app: create a wallet, shield, pay inside the pool, unshield. `xrpl.js` in the page does the faucet and the deposit Payment with the bundle-hash memo; the coordinator is called through `/api/`. |
 | `how-it-works.html` | `/how-it-works.html` | The one-page overview for visitors, judges and lenders: the pool, the quorum, the lending features and the honest limits. Linked from the app's header. |
 | `balances.html` | `/balances.html` | Reconciles the shielded total with the pool account's balance, live from the ledger, and answers the usual questions. |
 | `issuer.html` | `/issuer.html` | Under the hood: what one press of the app's button does step by step (entry credential, proof, the quorum's credential, confirmation, refresh), what the credential gate is, and the team's issuer-key fold (the fallback). |
@@ -27,8 +27,9 @@ so the spending key, the notes, the proving and the signing stay in the browser.
 - **The demo issuer** (`backend/quorum/issuer.mjs`) writes the XLS-70 entry credential to the holder's
   own account, and the app confirms it when the holder shields or proves. Its admission policy in the demo
   is open registration, rate-limited; the gate the nodes enforce is the real one.
-- **Proof of funds is demo-grade.** The proof reveals the proven notes' nullifiers to the signers'
-  nodes, so the wallet refreshes its notes afterwards
+- **Proof of funds is demo-grade and switched off.** The proof reveals the proven notes' nullifiers to the
+  signers' nodes, so the wallet refreshes its notes afterwards. Until a circuit that reveals none replaces it,
+  the app hides the **Prove funds** tab and the nodes refuse the proof
   ([`docs/PROOF-OF-FUNDS.md`](../docs/PROOF-OF-FUNDS.md)).
 
 The contract between the pages and the services: [`docs/API-BOUNDARY.md`](../docs/API-BOUNDARY.md).

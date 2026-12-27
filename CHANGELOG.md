@@ -12,6 +12,9 @@ Material under `hackathon/` has no entries here: it is the record of the event, 
 Nothing yet. A pull request that fixes a finding, or that changes what `v0.1.0-pre.1` does, writes its
 line here ([the rule](docs/RELEASES.md#the-changelog)).
 
+- `pages:` the app hides the **Prove funds** tab, and the lender, overview and under-the-hood pages say that new
+  proofs are switched off in the demo, until a circuit proves funds without revealing nullifiers.
+
 ## 0.1.0-pre.1, 2026-12-26
 
 The first release: everything merged since the first pull request (2026-10-04), tagged on the commit the
