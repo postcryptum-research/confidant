@@ -211,15 +211,27 @@ for (const name of ["index.html", "how-it-works.html", "balances.html", "lender.
   check("prove: an empty private balance is refused before proving", /Nothing to prove/.test(b.msg ?? "") && always(b, (st) => st.steps === "||"), b);
 }
 
+// 10b. The Prove funds tab is hidden until a circuit proves funds without revealing nullifiers: not on the screen, and
+//      the arrow keys pass over it from Unshield to Audit and back. (Block 10 still drives the hidden button's code.)
+{
+  const key = (k) => `document.querySelector(".tabs").dispatchEvent(new KeyboardEvent("keydown",{key:"${k}",bubbles:true}))`;
+  const f = probe("index.html",
+    `setTimeout(()=>{const u=document.getElementById("tabbtn-unshield");u.click();u.focus()},300);setTimeout(()=>{${key("ArrowRight")}},800);setTimeout(()=>{${key("ArrowLeft")}},1300)`,
+    `{shown:[...document.querySelectorAll(".tabs [role=tab]")].filter(e=>e.offsetWidth>0).map(e=>e.dataset.tab).join(),lines:document.querySelectorAll(".tabs .joint:not([hidden])").length,at:document.querySelector(".tabs [aria-selected=true]").dataset.tab}`);
+  const r = sample(f, 390, 2500);
+  check("prove: the tab is not on the screen, nor the line that led to it", r.shown === "shield,transfer,unshield,audit" && r.lines === 2, r);
+  check("prove: the arrow keys pass over the hidden tab", inOrder(r, (s) => s.at === "unshield", (s) => s.at === "audit", (s) => s.at === "unshield"), r);
+}
+
 // 11. Lender page (demo): the holder's link carries the borrower's address, so the verdict loads by itself; another
-//     account has no credential and is told what the borrower should do; a bad address is refused.
+//     account has no credential and is told that new proofs are switched off; a bad address is refused.
 {
   const report = `{res:${text("result")},busy:document.getElementById("btn-check").disabled}`;
   const hit = sample(probe("lender.html", "", report), 390, 2500, "?demo=1&account=rGWrZyQqhTp9Xu7G5Pkayo7bXjH4k4QYpf");
   check("lender: the credential is read from the ledger — amount, ledger, confirmed, signers, the honest line",
     /^rGWrZyQqhTp9Xu7G5Pkayo7bXjH4k4QYpf controlled at least 25 XRP in the pool as of ledger 12345650/.test(hit.res ?? "") && /Confirmed by the borrower's own signature ✓/.test(hit.res ?? "") && /2 of 3 signers/.test(hit.res ?? "") && /not "controls it now"/.test(hit.res ?? "") && hit.busy === false, hit);
   const none = sample(probe("lender.html", "", report), 390, 2500, "?demo=1&account=rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh");
-  check("lender: an account without the credential is told so, and what the borrower should do", /^No proof of funds on this account/.test(none.res ?? "") && /Prove funds/.test(none.res ?? ""), none);
+  check("lender: an account without the credential is told so, and that new proofs are switched off", /^No proof of funds on this account/.test(none.res ?? "") && /switched off in this demo/.test(none.res ?? "") && !/Prove funds/.test(none.res ?? ""), none);
   const bad = sample(probe("lender.html", `setTimeout(()=>{document.getElementById("account").value="nobody";document.getElementById("btn-check").click()},400)`, report), 390, 1500);
   check("lender: a bad address is refused with a readable reason", /not a classic XRPL address/.test(bad.res ?? ""), bad);
 }

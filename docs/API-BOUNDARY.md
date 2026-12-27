@@ -161,7 +161,8 @@ the worker op `pof({ amount, challenge })` (one name on every surface: worker op
   this challenge as of the validated ledger: an underwriting signal, a snapshot, not a lock, and not proof that the borrower
   owns the notes." k verdicts from N nodes are k independent reads of the same ledger-reconstructible state; the lender
   decides how many it wants. Nothing reaches the ledger in this slice.
-- **Holder side (UI, rebuilt 2026-10-25 under `docs/UI-RULE.md`).** The **Prove funds** tab is one button. The app
+- **Holder side (UI, rebuilt 2026-10-25 under `docs/UI-RULE.md`; the tab is hidden since December 2026, while the nodes
+  refuse the revealing proof).** The **Prove funds** tab is one button. The app
   fills every field itself: `amount` = the wallet's whole private balance (it always attests the maximum), `borrower` =
   this browser's XRPL account, `lender` = a request id the app generates (`req-<12 hex>`; the lender never sees it —
   they read the ledger by address), `ledgerIndex` = the validated ledger the app reads itself, `expiry` = 24 h later

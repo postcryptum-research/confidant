@@ -38,7 +38,7 @@ is free: nothing to install, no sign-up, no real money.
 - **State anyone can rebuild.** Every operation is anchored in its own memo. A fresh node replays the
   ledger plus a mirror of the bundle bytes and re-verifies every proof, signature and deposit.
 - **Compliance at the boundary.** An XLS-70 credential gate on entry, optional screening against public
-  lists, and a proof of funds a lender reads from the ledger
+  lists, and a demo-grade proof of funds a lender reads from the ledger, off by default
   ([`docs/PROOF-OF-FUNDS.md`](docs/PROOF-OF-FUNDS.md)).
 
 **What you do not get yet:** an external audit, and mainnet. It runs on XRPL testnet only: see
@@ -158,8 +158,8 @@ How the state and the bytes survive a lost host: [`docs/DATA-AVAILABILITY.md`](d
 > professional third-party audit; one comes before any mainnet pool. Confidant runs on XRPL testnet and
 > holds no real value.
 
-**The demo pool** at https://confidant.im is a 2-of-3 quorum on testnet with the credential gate, the
-protocol fee and proof of funds switched on. Its three signers run on one host today, so the demo shows
+**The demo pool** at https://confidant.im is a 2-of-3 quorum on testnet with the credential gate and
+the protocol fee switched on, and proof of funds switched off. Its three signers run on one host today, so the demo shows
 the protocol, not the signers' independence. Its anonymity set is synthetic: the operator pre-populates
 it from the testnet faucet. After the November 2026 testnet reset the pool was rebuilt fresh
 ([`docs/NODE-OPERATOR.md`](docs/NODE-OPERATOR.md#recovering-after-a-public-xrpl-testnet-reset)).
