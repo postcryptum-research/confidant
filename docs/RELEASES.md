@@ -25,6 +25,8 @@ ours; the npm scope `@confidant` is held since 2026-12-18 (UTC), so that nobody 
 |---|---|---|---|
 | `confidant` | `0.0.1` | 2026-12-17 | `e612634e4279bbb42168033f3af992593494f38f` |
 | `confidant-node` | `0.0.1` | 2026-12-17 | `e612634e4279bbb42168033f3af992593494f38f` |
+| `confidant` | `0.1.0-pre.1` | 2026-12-27 | `40c162ad6097b3cfb062c7b0315aa7fd96c1176e`, the tag `v0.1.0-pre.1`, by the workflow `publish-crates` |
+| `confidant-node` | `0.1.0-pre.1` | 2026-12-27 | `40c162ad6097b3cfb062c7b0315aa7fd96c1176e`, the tag `v0.1.0-pre.1`, by the workflow `publish-crates` |
 
 `0.0.1` holds the names. It is this repository's code of that day, published before the release rule,
 with no tag: it runs on XRPL testnet only and has had no external audit. Its node has no `--version`. From
