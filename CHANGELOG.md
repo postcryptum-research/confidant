@@ -9,8 +9,11 @@ Material under `hackathon/` has no entries here: it is the record of the event, 
 
 ## Unreleased
 
-Nothing yet. A pull request that fixes a finding, or that changes what `v0.1.0-pre.1` does, writes its
-line here ([the rule](docs/RELEASES.md#the-changelog)).
+A pull request that fixes a finding, or that changes what `v0.1.0-pre.1` does, writes its line here
+([the rule](docs/RELEASES.md#the-changelog)).
+
+- `quorum:` `reprovision.sh` prints the proof-of-funds and screening settings it carries over a testnet
+  reset, and warns when they turn the nullifier-revealing proof of funds back on (#130).
 
 ## 0.1.0-pre.1, 2026-12-26
 
@@ -111,6 +114,11 @@ Fixes of the audit's findings and the hardening it asked for, each with its ruli
   #68, #114), redesigned by the FE team (#55), one header and nav across the pages (#107), the XRPL
   accent colour (#42), the logo (#81, #97). The headline reads "Shielded pool · testnet" (#109).
 - The pre-event proof-of-funds spike (PR #29) is disclosed on the README and the submission (#108).
+
+### Known after the release
+
+- 2026-12-27, `quorum:` `reprovision.sh` carries the proof-of-funds and screening settings over a testnet
+  reset without printing them. It prints them on `main`; see "Unreleased" (#130).
 
 ### Numbers and names
 

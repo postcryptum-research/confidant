@@ -62,6 +62,15 @@ $SCREEN
 CREDENTIAL_ARGS=--credential-issuer $ISSUER --credential-type $KYC_HEX --credential-type-text ConfidantKYC
 $POF
 EOF
+# Said, not carried in silence: the operator decides whether these stay after a reset (#130).
+P="${POF#POF_ARGS=}"; S="${SCREEN#SCREENING_ARGS=}"
+echo "carried over from the old common.env:"
+echo "  proof of funds: ${P:-none}"
+case "$P" in *--pof-revealing-enabled*)
+  echo "    WARNING: this turns on the nullifier-REVEALING path (off by default): whoever checks a proof can link the"
+  echo "    proven notes to their later spend. To leave it off: empty POF_ARGS in $ENV/common.env, restart the nodes." ;;
+esac
+echo "  screening: ${S:-none}"
 
 say "6. restart (nodes one at a time -> signers -> coordinator -> issuer -> wallet)"
 for i in $(seq 0 "$SIGNERS_N"); do sudo systemctl restart "confidant-node@$i"; sleep 3; printf 'node@%s %s\n' "$i" "$(systemctl is-active confidant-node@$i)"; done
