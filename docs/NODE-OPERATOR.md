@@ -179,8 +179,9 @@ sudo bash /srv/confidant/repo/backend/deploy/reprovision.sh   # backs up first; 
 
 It faucet-funds a new pool/sink/treasury, installs a `k-of-N` SignerList and disables the master key,
 faucet-funds a new KYC issuer, installs the keys `0600`, clears the node state, rewrites `common.env`
-(keeping screening, proof-of-funds and quorum settings), restarts the services and verifies the pool is
-on the ledger. Then seed a synthetic anonymity set (honest label: faucet-funded, not real users), which
+(keeping the screening and proof-of-funds settings, and printing what it kept, with a warning when that
+turns the nullifier-revealing proof of funds back on), restarts the services and verifies the pool is on
+the ledger. Then seed a synthetic anonymity set (honest label: faucet-funded, not real users), which
 now obtains the entry credential per funder from the issuer service so it works under the gate:
 
 ```bash
